@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Usulan Koleksi - Museum Nasional</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #eef1f3;
+      color: #29343e;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid #ccd3d8;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      text-decoration: none;
+      color: #29343e;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      background: #dfe3e7;
+    }
+
+    nav a {
+      flex: 1;
+      min-width: 110px;
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: none;
+      color: #29343e;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: #4f5964;
+      color: #fff;
+    }
+
+    .form-wrapper {
+      width: 92%;
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 30px;
+      background: #ffffff;
+      border: 1px solid #ccd3d8;
+      border-radius: 6px;
+    }
+
+    .form-wrapper h2 {
+      font-size: 24px;
+      margin: 10px 0;
+      color: #29343e;
+    }
+
+    .intro {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      display: block;
+      width: 100%;
+      margin-bottom: 20px;
+      border: 0;
+    }
+
+    .field label,
+    legend {
+      display: block;
+      width: 100%;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd3d8;
+      border-radius: 5px;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    input:user-valid,
+    select:user-valid,
+    textarea:user-valid {
+      border-color: #198754;
+      background-color: #f8fff9;
+    }
+
+    input:user-invalid,
+    select:user-invalid,
+    textarea:user-invalid {
+      border-color: #dc3545;
+      background-color: #fff8f8;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    .option input {
+      width: 16px;
+      height: 16px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .submit-button {
+      background-color: #52616f;
+      color: white;
+    }
+
+    .submit-button:hover {
+      background-color: #35414c;
+    }
+
+    .reset-button {
+      background-color: #e2e8f0;
+      color: #29343e;
+    }
+
+    .notice {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 5px;
+      background: #eef6f0;
+      border: 1px solid #2ea043;
+      color: #116329;
+      font-size: 13px;
+    }
+
+    footer {
+      background: #4b5967;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      font-size: 11px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">🏛️ MUSEUM NASIONAL INDONESIA</a>
+  </header>
+
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="katalog.html">Katalog</a>
+    <a class="active" href="formulir.html">Formulir Pengunjung</a>
+    <a href="validasi.php">Validasi Anggota</a>
+    <a href="login.php">Login</a>
+    <a href="index.html#layanan">Layanan</a>
+    <a href="index.html#tentang">Tentang Kami</a>
+  </nav>
+
+  <main class="form-wrapper">
+    <p class="intro"><b>LAYANAN PENGUNJUNG</b></p>
+    <h2>Formulir Usulan dan Minat Koleksi</h2>
+    <p class="intro">
+      Isi formulir berikut untuk menyampaikan minat atau usulan koleksi yang ingin kamu ketahui lebih lanjut. Kolom bertanda (*) wajib diisi.
+    </p>
+
+    <form id="visitorForm" action="#" method="POST">
+      <div class="field">
+        <label for="nama">Nama lengkap *</label>
+        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Alamat email *</label>
+        <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+      </div>
+
+      <div class="field">
+        <label for="tanggal">Tanggal kunjungan *</label>
+        <input type="date" id="tanggal" name="tanggal" required>
+      </div>
+
+      <fieldset class="field">
+        <legend>Kategori pengunjung *</legend>
+        <label class="option"><input type="radio" name="kategori" value="Pelajar" required> Pelajar</label>
+        <label class="option"><input type="radio" name="kategori" value="Mahasiswa"> Mahasiswa</label>
+        <label class="option"><input type="radio" name="kategori" value="Umum"> Umum</label>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Minat koleksi (boleh pilih beberapa)</legend>
+        <label class="option"><input type="checkbox" name="minat[]" value="Arca"> Arca</label>
+        <label class="option"><input type="checkbox" name="minat[]" value="Prasasti"> Prasasti</label>
+        <label class="option"><input type="checkbox" name="minat[]" value="Keramik"> Keramik</label>
+        <label class="option"><input type="checkbox" name="minat[]" value="Tekstil"> Tekstil</label>
+        <label class="option"><input type="checkbox" name="minat[]" value="Lukisan"> Lukisan</label>
+        <label class="option"><input type="checkbox" name="minat[]" value="Dokumen"> Dokumen</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="media">Jenis media koleksi favorit *</label>
+        <select id="media" name="media" required>
+          <option value="">-- Pilih jenis media --</option>
+          <option value="Benda bersejarah">Benda bersejarah</option>
+          <option value="Foto">Foto</option>
+          <option value="Dokumen">Dokumen</option>
+          <option value="Audio visual">Audio visual</option>
+          <option value="Koleksi digital">Koleksi digital</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="saran">Usulan atau pesan (opsional)</label>
+        <textarea id="saran" name="saran" rows="4" placeholder="Tuliskan koleksi atau informasi yang ingin kamu ketahui..."></textarea>
+      </div>
+
+      <div class="buttons">
+        <button type="submit" class="submit-button">Kirim Formulir</button>
+        <button type="reset" class="reset-button">Hapus Isian</button>
+      </div>
+
+      <div id="formNotice" class="notice">
+        Formulir usulan dan minat koleksi telah tercatat pada tampilan prototipe ini.
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Museum Nasional Indonesia | Proyek Pembelajaran GLAM</p>
+  </footer>
+
+  <script>
+    const visitorForm = document.getElementById('visitorForm');
+    const formNotice = document.getElementById('formNotice');
+    visitorForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formNotice.style.display = 'block';
+    });
+    visitorForm.addEventListener('reset', () => {
+      formNotice.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

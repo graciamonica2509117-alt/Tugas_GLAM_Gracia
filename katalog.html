@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Katalog | Museum Nasional</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">🏛️ <b>MUSEUM NASIONAL<br><small>INDONESIA</small></b></a>
+    <form id="searchForm">
+      <input id="searchInput" placeholder="Cari koleksi, judul, atau nomor inventaris...">
+      <button type="submit">🔍</button>
+    </form>
+  </header>
+
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a class="active" href="katalog.html">Katalog</a>
+    <a href="formulir.html">Formulir Pengunjung</a>
+    <a href="validasi.php">Validasi Anggota</a>
+    <a href="login.php">Login</a>
+    <a href="index.html#layanan">Layanan</a>
+    <a href="index.html#tentang">Tentang Kami</a>
+  </nav>
+
+  <main>
+    <div class="catalog">
+      <aside>
+        <h3>Filter Koleksi</h3>
+        <hr>
+        <b>Kategori</b>
+        <label><input type="checkbox" value="Arca" name="cat"> Arca</label>
+        <label><input type="checkbox" value="Prasasti" name="cat"> Prasasti</label>
+        <label><input type="checkbox" value="Keramik" name="cat"> Keramik</label>
+        <label><input type="checkbox" value="Tekstil" name="cat"> Tekstil</label>
+        <label><input type="checkbox" value="Lukisan" name="cat"> Lukisan</label>
+        <label><input type="checkbox" value="Dokumen" name="cat"> Dokumen</label>
+        <hr>
+        <b>Periode</b>
+        <label><input type="checkbox" value="Hindu-Buddha" name="period"> Hindu-Buddha</label>
+        <label><input type="checkbox" value="Islam" name="period"> Islam</label>
+        <label><input type="checkbox" value="Kolonial" name="period"> Kolonial</label>
+        <label><input type="checkbox" value="Modern" name="period"> Modern</label>
+        <button id="filterBtn" class="btn full" type="button">Terapkan Filter</button>
+        <button id="resetBtn" class="reset" type="button">Reset</button>
+      </aside>
+
+      <section>
+        <div class="title">
+          <div>
+            <h2>Daftar Koleksi</h2>
+            <small id="count"></small>
+          </div>
+          <a href="index.html">← Beranda</a>
+        </div>
+        <div id="searchInfo"></div>
+        <div id="catalogGrid" class="cards"></div>
+        <div id="empty" class="empty" hidden>
+          <h3>Koleksi tidak ditemukan</h3>
+          <p>Coba kata kunci lain atau reset filter.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>© 2026 Museum Nasional Indonesia | ☎ (021) 12345678 | 📍 Jakarta</footer>
+  <script src="script.js"></script>
+</body>
+</html>
